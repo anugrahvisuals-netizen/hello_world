@@ -79,7 +79,7 @@ export default function HomePage() {
 
           <RevealLink className="feature-card glass" href="/game-day">
             <div className="feature-visual stadium-visual">
-              <img src="/hello_world/images/game-day.webp" alt="American football stadium at night" />
+              <img src="/images/game-day.webp" alt="American football stadium at night" />
             </div>
             <div className="feature-content">
               <p className="eyebrow">GAME DAY</p>
