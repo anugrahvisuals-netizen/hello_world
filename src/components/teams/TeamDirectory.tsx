@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { ALL_TEAMS, CONFERENCES, DIVISIONS, type Conference, type Team } from '@/data/teams';
 import { useFavorites } from '@/hooks/useFavorites';
+import { LoginPromptDialog } from './LoginPromptDialog';
 import { TeamDialog } from './TeamDialog';
 
 type ConferenceFilter = 'All' | Conference;
@@ -14,16 +15,23 @@ const FILTER_OPTIONS: readonly { value: ConferenceFilter; label: string }[] = [
 ];
 
 export function TeamDirectory() {
-  const { favorites, toggleFavorite } = useFavorites();
+  const { favorites, toggleFavorite, isAuthenticated } = useFavorites();
   const [conference, setConference] = useState<ConferenceFilter>('All');
   const [search, setSearch] = useState('');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
+  const [loginPromptOpen, setLoginPromptOpen] = useState(false);
 
   const listRef = useRef<HTMLDivElement>(null);
   const favoritesOnlyRef = useRef<HTMLInputElement>(null);
   const pendingFocusRef = useRef<{ kind: 'favorite' | 'team'; abbr: string } | null>(null);
   const lastOpenedAbbrRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!isAuthenticated && favoritesOnly) {
+      setFavoritesOnly(false);
+    }
+  }, [isAuthenticated, favoritesOnly]);
 
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -50,12 +58,43 @@ export function TeamDirectory() {
   }, [filtered, favorites]);
 
   const handleToggleFavoriteFromList = useCallback(
-    (abbr: string) => {
+    async (abbr: string) => {
+      if (!isAuthenticated) {
+        setLoginPromptOpen(true);
+        return;
+      }
       pendingFocusRef.current = { kind: 'favorite', abbr };
-      toggleFavorite(abbr);
+      const res = await toggleFavorite(abbr);
+      if (res.requiresAuth) {
+        setLoginPromptOpen(true);
+      }
     },
-    [toggleFavorite]
+    [isAuthenticated, toggleFavorite]
   );
+
+  const handleToggleFavoriteFromModal = useCallback(
+    async (abbr: string) => {
+      if (!isAuthenticated) {
+        setSelectedTeam(null);
+        setLoginPromptOpen(true);
+        return;
+      }
+      const res = await toggleFavorite(abbr);
+      if (res.requiresAuth) {
+        setSelectedTeam(null);
+        setLoginPromptOpen(true);
+      }
+    },
+    [isAuthenticated, toggleFavorite]
+  );
+
+  const handleFavoritesOnlyChange = (checked: boolean) => {
+    if (checked && !isAuthenticated) {
+      setLoginPromptOpen(true);
+      return;
+    }
+    setFavoritesOnly(checked);
+  };
 
   const handleOpenTeam = useCallback((team: Team) => {
     lastOpenedAbbrRef.current = team.abbr;
@@ -123,7 +162,7 @@ export function TeamDirectory() {
               type="checkbox"
               id="favorites-only"
               checked={favoritesOnly}
-              onChange={(event) => setFavoritesOnly(event.target.checked)}
+              onChange={(event) => handleFavoritesOnlyChange(event.target.checked)}
             />{' '}
             Favorites only{' '}
             <span className="favorite-count" id="favorite-count">
@@ -220,8 +259,14 @@ export function TeamDirectory() {
       <TeamDialog
         team={selectedTeam}
         isSaved={selectedTeam ? favorites.has(selectedTeam.abbr) : false}
-        onToggleFavorite={toggleFavorite}
+        onToggleFavorite={handleToggleFavoriteFromModal}
         onClose={handleCloseDialog}
+      />
+
+      <LoginPromptDialog
+        open={loginPromptOpen}
+        onClose={() => setLoginPromptOpen(false)}
+        nextPath="/teams"
       />
     </section>
   );

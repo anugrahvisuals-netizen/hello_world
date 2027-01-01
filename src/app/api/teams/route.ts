@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
         t.slug,
         COUNT(f.visitor_id)::int AS "favoriteCount"
       FROM teams t
-      LEFT JOIN favorites f ON f.team_abbr = t.abbr
+      LEFT JOIN user_favorites f ON f.team_abbr = t.abbr
       WHERE
         (${conference}::text IS NULL OR t.conference = ${conference})
         AND (${division}::text IS NULL OR t.division = ${division})

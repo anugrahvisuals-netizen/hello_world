@@ -35,7 +35,7 @@ export async function GET(
         t.slug,
         COUNT(f.visitor_id)::int AS "favoriteCount"
       FROM teams t
-      LEFT JOIN favorites f ON f.team_abbr = t.abbr
+      LEFT JOIN user_favorites f ON f.team_abbr = t.abbr
       WHERE t.abbr = ${abbr}
       GROUP BY t.abbr, t.city, t.nickname, t.conference, t.division, t.color, t.slug
     `;

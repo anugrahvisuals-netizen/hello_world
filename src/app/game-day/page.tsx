@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Reveal, RevealLink } from '@/components/Reveal';
 import { FirstDownChallenge } from '@/components/game-day/FirstDownChallenge';
 
@@ -35,32 +36,32 @@ const RULES = [
 
 const RESOURCES = [
   {
-    href: 'https://www.nfl.com/schedules/',
+    href: '#play',
     symbol: '▦',
-    title: 'Schedule',
-    description: 'Find the next kickoff.',
-    cta: 'View schedule',
+    title: 'First-Down Sim',
+    description: 'Practice gaining 10 yards in four downs.',
+    cta: 'Play challenge',
   },
   {
-    href: 'https://www.nfl.com/scores/',
+    href: '#guide',
     symbol: '▥',
-    title: 'Scores',
-    description: 'Follow game results.',
-    cta: 'View scores',
+    title: 'Rulebook',
+    description: 'Understand downs, scoring, and clock.',
+    cta: 'Read essentials',
   },
   {
-    href: 'https://www.nfl.com/videos/',
+    href: '/teams',
     symbol: '▷',
-    title: 'Highlights',
-    description: 'Relive the biggest plays.',
-    cta: 'Watch videos',
+    title: 'All 32 Teams',
+    description: 'Explore every club across AFC & NFC.',
+    cta: 'Browse teams',
   },
   {
-    href: 'https://www.nfl.com/standings/',
+    href: '/login',
     symbol: '≡',
-    title: 'Standings',
-    description: 'See how teams rank.',
-    cta: 'View standings',
+    title: 'Your Favorites',
+    description: 'Sign in to save the teams you follow.',
+    cta: 'Account login',
   },
 ] as const;
 
@@ -81,9 +82,9 @@ export default function GameDayPage() {
             Get closer to the action, from the first down to the final whistle.
           </p>
           <div className="hero-actions hero-in">
-            <a className="button button-primary" href="https://www.nfl.com/schedules/">
-              Official schedule
-            </a>
+            <Link className="button button-primary" href="/teams">
+              Explore all 32 teams
+            </Link>
             <a className="button hero-secondary" href="#play">
               Try the first-down challenge
             </a>
@@ -133,16 +134,16 @@ export default function GameDayPage() {
         <Reveal as="div" className="section-heading">
           <div>
             <p className="eyebrow">
-              <span /> THE OFFICIAL NFL EXPERIENCE
+              <span /> EXPLORE MORE
             </p>
             <h2>Stay in the action.</h2>
           </div>
-          <p>Follow the latest information directly from NFL.com.</p>
+          <p>Everything you need right here inside the showcase.</p>
         </Reveal>
 
         <div className="resource-grid">
           {RESOURCES.map((item) => (
-            <RevealLink key={item.title} href={item.href} external className="resource glass">
+            <RevealLink key={item.title} href={item.href} className="resource glass">
               <span className="resource-symbol" aria-hidden="true">
                 {item.symbol}
               </span>

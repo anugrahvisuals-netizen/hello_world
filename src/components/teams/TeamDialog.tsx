@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, type CSSProperties } from 'react';
 import type { Team } from '@/data/teams';
 
@@ -68,12 +69,13 @@ export function TeamDialog({ team, isSaved, onToggleFavorite, onClose }: TeamDia
                 {team.conference} · {team.division} Division
               </p>
               <div className="dialog-actions">
-                <a
+                <Link
                   className="button button-primary"
-                  href={`https://www.nfl.com/teams/${team.slug}/`}
+                  href={`/teams/${team.slug}`}
+                  onClick={handleCloseClick}
                 >
-                  Official team page
-                </a>
+                  Open team page
+                </Link>
                 <button
                   className="button button-outline"
                   type="button"

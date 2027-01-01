@@ -95,14 +95,14 @@ export default function HomePage() {
         <div className="glass callout">
           <div>
             <p className="eyebrow">
-              <span /> THE OFFICIAL EXPERIENCE
+              <span /> YOUR ACCOUNT
             </p>
             <h2>It starts at kickoff.</h2>
-            <p>News, schedules, scores and all things football.</p>
+            <p>Create an account to save your favorite teams and follow every play.</p>
           </div>
-          <a className="button button-primary" href="https://www.nfl.com/">
-            Visit NFL.com
-          </a>
+          <Link className="button button-primary" href="/login">
+            Sign in or create account
+          </Link>
         </div>
       </Reveal>
     </main>

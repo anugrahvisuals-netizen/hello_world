@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useTheme } from '@/components/ThemeProvider';
+import { useAuth } from '@/components/AuthProvider';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
@@ -13,11 +13,10 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { theme, toggleTheme } = useTheme();
+  const router = useRouter();
+  const { user, loading, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
-
-  const targetTheme = theme === 'dark' ? 'light' : 'dark';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -50,6 +49,11 @@ export function SiteHeader() {
     };
   }, []);
 
+  const handleLogout = async () => {
+    await logout();
+    router.refresh();
+  };
+
   return (
     <header className="site-header" ref={headerRef}>
       <div className="container nav-inner">
@@ -70,7 +74,7 @@ export function SiteHeader() {
           aria-label="Main navigation"
         >
           {NAV_ITEMS.map((item) => {
-            const isCurrent = pathname === item.href;
+            const isCurrent = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
@@ -85,23 +89,24 @@ export function SiteHeader() {
         </nav>
 
         <div className="nav-actions">
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${targetTheme} mode`}
-          >
-            <span className="theme-icon" aria-hidden="true">
-              {targetTheme === 'light' ? '☀' : '☾'}
-            </span>
-            <span className="theme-label">
-              {targetTheme === 'light' ? 'Light mode' : 'Dark mode'}
-            </span>
-          </button>
-
-          <a className="button button-outline official-link" href="https://www.nfl.com/">
-            NFL.com
-          </a>
+          {!loading && user ? (
+            <>
+              <span className="user-pill" title={user.email}>
+                {user.name}
+              </span>
+              <button
+                type="button"
+                className="button button-outline official-link"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <Link className="button button-primary official-link" href="/login">
+              Login
+            </Link>
+          )}
 
           <button
             className="menu-toggle"

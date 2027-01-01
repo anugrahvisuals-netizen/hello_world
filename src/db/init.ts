@@ -20,16 +20,27 @@ async function runSchemaAndSeed(): Promise<void> {
   `;
 
   await sql`
-    CREATE TABLE IF NOT EXISTS favorites (
-      visitor_id TEXT NOT NULL,
-      team_abbr TEXT NOT NULL REFERENCES teams(abbr) ON DELETE CASCADE,
-      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-      PRIMARY KEY (visitor_id, team_abbr)
+    CREATE TABLE IF NOT EXISTS users (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      email TEXT NOT NULL UNIQUE,
+      password_hash TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `;
 
-  await sql`CREATE INDEX IF NOT EXISTS idx_favorites_visitor_id ON favorites(visitor_id)`;
-  await sql`CREATE INDEX IF NOT EXISTS idx_favorites_team_abbr ON favorites(team_abbr)`;
+  await sql`
+    CREATE TABLE IF NOT EXISTS user_favorites (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      team_abbr TEXT NOT NULL REFERENCES teams(abbr) ON DELETE CASCADE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (user_id, team_abbr)
+    )
+  `;
+
+  await sql`CREATE INDEX IF NOT EXISTS idx_users_email ON users(email)`;
+  await sql`CREATE INDEX IF NOT EXISTS idx_user_favorites_user_id ON user_favorites(user_id)`;
+  await sql`CREATE INDEX IF NOT EXISTS idx_user_favorites_team_abbr ON user_favorites(team_abbr)`;
 
   const [{ count }] = (await sql`SELECT COUNT(*)::int AS count FROM teams`) as Array<{
     count: number;
