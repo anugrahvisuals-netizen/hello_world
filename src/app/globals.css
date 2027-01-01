@@ -351,3 +351,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
   .team-detail-badge { width: 110px; height: 110px; flex-basis: 110px; font-size: 36px; }
   .division-rivals { grid-template-columns: 1fr; }
 }
+
+/* Compact icon-only theme toggle */
+.theme-toggle-icon { width: 41px; padding: 0; justify-content: center; }
+@media(max-width:760px) {
+  .theme-toggle-icon { width: 39px; min-height: 39px; padding: 0; }
+}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
+import { useTheme } from '@/components/ThemeProvider';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
@@ -15,6 +16,8 @@ export function SiteHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { user, loading, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
+  const targetTheme = theme === 'dark' ? 'light' : 'dark';
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
@@ -89,6 +92,18 @@ export function SiteHeader() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            className="theme-toggle theme-toggle-icon"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${targetTheme} mode`}
+            title={`Switch to ${targetTheme} mode`}
+          >
+            <span className="theme-icon" aria-hidden="true">
+              {targetTheme === 'light' ? '☀' : '☾'}
+            </span>
+          </button>
+
           {!loading && user ? (
             <>
               <span className="user-pill" title={user.email}>
