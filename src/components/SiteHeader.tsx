@@ -5,11 +5,13 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/components/AuthProvider';
 import { useTheme } from '@/components/ThemeProvider';
+import { NFL_LOGO_URL } from '@/data/teams';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home' },
   { href: '/teams', label: 'Teams' },
   { href: '/game-day', label: 'Game Day' },
+  { href: '/news', label: 'News' },
 ] as const;
 
 export function SiteHeader() {
@@ -61,9 +63,13 @@ export function SiteHeader() {
     <header className="site-header" ref={headerRef}>
       <div className="container nav-inner">
         <Link className="brand" href="/" aria-label="NFL More Than a Game home">
-          <span className="brand-mark">
-            NFL<span className="brand-dot">.</span>
-          </span>
+          <img
+            className="brand-logo"
+            src={NFL_LOGO_URL}
+            alt="NFL shield logo"
+            width={40}
+            height={40}
+          />
           <span className="brand-text">
             NATIONAL
             <br />

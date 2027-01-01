@@ -1,7 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { ALL_TEAMS, CONFERENCES, DIVISIONS, type Conference, type Team } from '@/data/teams';
+import {
+  ALL_TEAMS,
+  CONFERENCES,
+  DIVISIONS,
+  getTeamLogoUrl,
+  type Conference,
+  type Team,
+} from '@/data/teams';
 import { useFavorites } from '@/hooks/useFavorites';
 import { LoginPromptDialog } from './LoginPromptDialog';
 import { TeamDialog } from './TeamDialog';
@@ -226,7 +233,12 @@ export function TeamDirectory() {
                                   className="team-emblem"
                                   style={{ '--team-color': team.color } as CSSProperties}
                                 >
-                                  {team.abbr}
+                                  <img
+                                    src={getTeamLogoUrl(team.abbr)}
+                                    alt={`${full} logo`}
+                                    width={30}
+                                    height={30}
+                                  />
                                 </span>
                                 <span>
                                   <span className="team-city">{team.city}</span>

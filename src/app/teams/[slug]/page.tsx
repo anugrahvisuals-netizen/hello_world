@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { CSSProperties } from 'react';
+import { NewsFeed } from '@/components/NewsFeed';
 import { TeamDetailActions } from '@/components/teams/TeamDetailActions';
-import { ALL_TEAMS } from '@/data/teams';
+import { ALL_TEAMS, getTeamLogoUrl } from '@/data/teams';
 
 export function generateStaticParams() {
   return ALL_TEAMS.map((team) => ({ slug: team.slug }));
@@ -46,7 +47,14 @@ export default async function TeamDetailPage({
         className="team-detail-hero glass"
         style={{ '--team-color': team.color } as CSSProperties}
       >
-        <div className="team-detail-badge">{team.abbr}</div>
+        <div className="team-detail-badge">
+          <img
+            src={getTeamLogoUrl(team.abbr)}
+            alt={`${team.city} ${team.nickname} logo`}
+            width={110}
+            height={110}
+          />
+        </div>
         <div className="team-detail-info">
           <p className="eyebrow">
             <span /> {team.conference} · {team.division.toUpperCase()} DIVISION
@@ -83,7 +91,14 @@ export default async function TeamDetailPage({
               className="rival-card glass"
               style={{ '--team-color': rival.color } as CSSProperties}
             >
-              <span className="team-emblem">{rival.abbr}</span>
+              <span className="team-emblem">
+                <img
+                  src={getTeamLogoUrl(rival.abbr)}
+                  alt={`${rival.city} ${rival.nickname} logo`}
+                  width={30}
+                  height={30}
+                />
+              </span>
               <div>
                 <span className="team-city">{rival.city}</span>
                 <strong className="team-nickname">{rival.nickname}</strong>
@@ -91,6 +106,26 @@ export default async function TeamDetailPage({
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <span /> LIVE TEAM NEWS
+            </p>
+            <h2>{team.nickname} headlines.</h2>
+          </div>
+          <Link href="/news" className="stat-link">
+            All NFL news
+          </Link>
+        </div>
+
+        <NewsFeed
+          initialTeam={team.abbr}
+          limit={6}
+          emptyMessage={`No recent headlines mentioning the ${team.city} ${team.nickname} right now. Check All NFL News for league-wide updates.`}
+        />
       </section>
     </main>
   );

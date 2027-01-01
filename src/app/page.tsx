@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { NewsFeed } from '@/components/NewsFeed';
 import { Reveal, RevealLink } from '@/components/Reveal';
-import { FEATURED_TEAM_TILES } from '@/data/teams';
+import { FEATURED_TEAM_TILES, getTeamLogoUrl } from '@/data/teams';
 
 export default function HomePage() {
   return (
@@ -65,7 +66,12 @@ export default function HomePage() {
             <div className="feature-visual team-visual">
               {FEATURED_TEAM_TILES.map((tile) => (
                 <span key={tile.abbr} className={`mini-team ${tile.className}`}>
-                  {tile.abbr}
+                  <img
+                    src={getTeamLogoUrl(tile.abbr)}
+                    alt={`${tile.abbr} logo`}
+                    width={54}
+                    height={54}
+                  />
                 </span>
               ))}
             </div>
@@ -89,6 +95,22 @@ export default function HomePage() {
             </div>
           </RevealLink>
         </div>
+      </section>
+
+      <section className="container section" id="news">
+        <Reveal as="div" className="section-heading">
+          <div>
+            <p className="eyebrow">
+              <span /> LIVE HEADLINES
+            </p>
+            <h2>Latest NFL news.</h2>
+          </div>
+          <Link href="/news" className="stat-link">
+            View all news
+          </Link>
+        </Reveal>
+
+        <NewsFeed limit={6} />
       </section>
 
       <Reveal as="section" className="container closing">

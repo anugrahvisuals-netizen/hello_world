@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, type CSSProperties } from 'react';
-import type { Team } from '@/data/teams';
+import { getTeamLogoUrl, type Team } from '@/data/teams';
 
 interface TeamDialogProps {
   team: Team | null;
@@ -60,7 +60,12 @@ export function TeamDialog({ team, isSaved, onToggleFavorite, onClose }: TeamDia
                 className="dialog-emblem"
                 style={{ '--team-color': team.color } as CSSProperties}
               >
-                {team.abbr}
+                <img
+                  src={getTeamLogoUrl(team.abbr)}
+                  alt={`${team.city} ${team.nickname} logo`}
+                  width={58}
+                  height={58}
+                />
               </div>
               <h2 id="dialog-title">
                 {team.city} {team.nickname}
