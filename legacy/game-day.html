@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Day — NFL More Than a Game</title>
+  <script src="script.js"></script><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="game">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="NFL More Than a Game home"><span class="brand-mark">NFL<span class="brand-dot">.</span></span><span class="brand-text">NATIONAL<br>FOOTBALL LEAGUE</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="teams.html">Teams</a><a href="game-day.html" aria-current="page">Game Day</a></nav>
+    <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button><a class="button button-outline official-link" href="https://www.nfl.com/">NFL.com</a><button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" type="button" aria-label="Open navigation"><span></span><span></span><span></span></button></div>
+  </div></header>
+  <main id="main">
+    <section class="game-hero"><div class="container game-hero-content">
+      <p class="eyebrow hero-in"><span></span> THE GAME DAY EXPERIENCE</p><h1 class="hero-in">Every yard.<br><em>Every play.</em></h1><p class="hero-in">Get closer to the action, from the first down to the final whistle.</p><div class="hero-actions hero-in"><a class="button button-primary" href="https://www.nfl.com/schedules/">Official schedule</a><a class="button hero-secondary" href="#play">Try the first-down challenge</a></div>
+    </div></section>
+    <section class="container section" id="play">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span></span> LEARN BY PLAYING</p><h2>Four downs. Ten yards.</h2></div><p>Move the ball at least 10 yards in four downs to earn a new first down. Try a few plays below.</p></div>
+      <div class="play-panel glass reveal">
+        <div class="play-top"><div><span class="small-label">CURRENT DOWN</span><strong id="down-display">1st &amp; 10</strong></div><div><span class="small-label">YARDS GAINED</span><strong id="yards-display">0</strong></div><button class="button button-outline" id="reset-play" type="button">Reset</button></div>
+        <div class="field-wrap"><div class="field" role="img" id="field" aria-label="Football field showing zero yards gained toward a ten-yard target"><div class="field-yardlines"></div><div class="first-down-line"><span>FIRST DOWN</span></div><div class="ball" id="ball" aria-hidden="true"><span>◈</span></div><div class="field-number field-start">0</div><div class="field-number field-end">10</div></div></div>
+        <div class="play-controls"><button class="button button-primary" data-play="run" type="button">Run play</button><button class="button button-outline" data-play="pass" type="button">Pass play</button><span id="play-feedback" role="status" aria-live="polite">Choose a play to begin. Simplified practice scenario.</span></div>
+      </div>
+    </section>
+    <section class="container section rule-section" id="guide">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span></span> FOOTBALL ESSENTIALS</p><h2>Know the game.</h2></div><p>Open each topic to discover the rules behind the action.</p></div>
+      <div class="rules-grid">
+        <details class="rule-card glass reveal" open><summary><span>Four downs</span><span class="rule-plus" aria-hidden="true"></span></summary><p>The offense has four attempts, called downs, to advance at least 10 yards. Reaching that distance earns a new set of downs.</p></details>
+        <details class="rule-card glass reveal"><summary><span>Scoring</span><span class="rule-plus" aria-hidden="true"></span></summary><p>A touchdown earns six points, a field goal three, and a safety two. After a touchdown, teams can attempt a one-point kick or a two-point conversion.</p></details>
+        <details class="rule-card glass reveal"><summary><span>Offense and defense</span><span class="rule-plus" aria-hidden="true"></span></summary><p>The offense advances the ball by running or passing. The defense aims to stop the advance, force turnovers, or regain possession.</p></details>
+        <details class="rule-card glass reveal"><summary><span>The game clock</span><span class="rule-plus" aria-hidden="true"></span></summary><p>An NFL game has four quarters of 15 minutes of game-clock time. Stoppages, halftime and possible overtime extend the real event.</p></details>
+      </div>
+    </section>
+    <section class="container section" id="highlights">
+      <div class="section-heading reveal"><div><p class="eyebrow"><span></span> THE OFFICIAL NFL EXPERIENCE</p><h2>Stay in the action.</h2></div><p>Follow the latest information directly from NFL.com.</p></div>
+      <div class="resource-grid">
+        <a href="https://www.nfl.com/schedules/" class="resource glass reveal"><span class="resource-symbol" aria-hidden="true">▦</span><h3>Schedule</h3><p>Find the next kickoff.</p><span class="text-link">View schedule</span></a>
+        <a href="https://www.nfl.com/scores/" class="resource glass reveal"><span class="resource-symbol" aria-hidden="true">▥</span><h3>Scores</h3><p>Follow game results.</p><span class="text-link">View scores</span></a>
+        <a href="https://www.nfl.com/videos/" class="resource glass reveal"><span class="resource-symbol" aria-hidden="true">▷</span><h3>Highlights</h3><p>Relive the biggest plays.</p><span class="text-link">Watch videos</span></a>
+        <a href="https://www.nfl.com/standings/" class="resource glass reveal"><span class="resource-symbol" aria-hidden="true">≡</span><h3>Standings</h3><p>See how teams rank.</p><span class="text-link">View standings</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">NFL<span class="brand-dot">.</span></span></a><p>Independent promotional concept. Not affiliated with or endorsed by the NFL.</p><div><a href="index.html">Home</a><a href="teams.html">Teams</a></div></div></footer>
+</body>
+</html>

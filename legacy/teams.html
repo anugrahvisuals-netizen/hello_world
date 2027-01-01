@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teams — NFL More Than a Game</title>
+  <script src="script.js"></script><link rel="stylesheet" href="style.css">
+</head>
+<body data-page="teams">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container nav-inner">
+    <a class="brand" href="index.html" aria-label="NFL More Than a Game home"><span class="brand-mark">NFL<span class="brand-dot">.</span></span><span class="brand-text">NATIONAL<br>FOOTBALL LEAGUE</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="teams.html" aria-current="page">Teams</a><a href="game-day.html">Game Day</a></nav>
+    <div class="nav-actions"><button class="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Light mode</span></button><a class="button button-outline official-link" href="https://www.nfl.com/">NFL.com</a><button class="menu-toggle" aria-controls="site-nav" aria-expanded="false" type="button" aria-label="Open navigation"><span></span><span></span><span></span></button></div>
+  </div></header>
+  <main id="main" class="container">
+    <section class="page-intro reveal"><div><p class="eyebrow"><span></span> THE LEAGUE</p><h1>One league.<br><em>32 teams.</em></h1><p>Explore the clubs, their divisions and the communities behind every game.</p></div><div class="conference-stats glass"><div><strong>AFC</strong><span>16 teams</span></div><div><strong>NFC</strong><span>16 teams</span></div></div></section>
+    <section class="team-directory">
+      <div class="filter-panel glass">
+        <div class="filter-top">
+          <div class="filters" aria-label="Filter by conference"><button type="button" data-conference="All" aria-pressed="true">All teams</button><button type="button" data-conference="AFC" aria-pressed="false">AFC</button><button type="button" data-conference="NFC" aria-pressed="false">NFC</button></div>
+          <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="team-search" type="search" placeholder="Search team or city" aria-label="Search team or city"></label>
+        </div>
+        <div class="filter-bottom"><span id="team-count" role="status" aria-live="polite">32 teams</span><label class="check-label"><input type="checkbox" id="favorites-only"> Favorites only <span class="favorite-count" id="favorite-count">0</span></label><button id="reset-filters" class="plain-button" type="button">Reset filters</button></div>
+      </div>
+      <div id="team-list"></div>
+      <noscript><p>Please enable JavaScript to browse the directory. <a href="https://www.nfl.com/teams/">See all teams on NFL.com</a>.</p></noscript>
+    </section>
+    <section class="closing"><div class="glass callout"><div><p class="eyebrow"><span></span> NEXT UP</p><h2>Make every play count.</h2><p>Now that you have your team, get ready for game day.</p></div><a class="button button-primary" href="game-day.html">Explore Game Day</a></div></section>
+  </main>
+  <dialog id="team-dialog" class="team-dialog" aria-labelledby="dialog-title"><div class="dialog-body"><button class="dialog-close" type="button" aria-label="Close team details">×</button><div id="team-dialog-content"></div></div></dialog>
+  <footer class="footer"><div class="container footer-inner"><a class="brand" href="index.html"><span class="brand-mark">NFL<span class="brand-dot">.</span></span></a><p>Independent promotional concept. Not affiliated with or endorsed by the NFL.</p><div><a href="index.html">Home</a><a href="game-day.html">Game Day</a></div></div></footer>
+</body>
+</html>
