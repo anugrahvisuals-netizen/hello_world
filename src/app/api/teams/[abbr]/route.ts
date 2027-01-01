@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb, isDatabaseConfigured } from '@/db';
+import { ensureDatabaseInitialized } from '@/db/init';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,6 +22,7 @@ export async function GET(
   }
 
   try {
+    await ensureDatabaseInitialized();
     const sql = getDb();
     const rows = await sql`
       SELECT

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb, isDatabaseConfigured } from '@/db';
+import { ensureDatabaseInitialized } from '@/db/init';
 import { getVisitorId } from '@/lib/visitor';
 
 export const dynamic = 'force-dynamic';
@@ -27,6 +28,7 @@ export async function DELETE(
   }
 
   try {
+    await ensureDatabaseInitialized();
     const sql = getDb();
     await sql`
       DELETE FROM favorites

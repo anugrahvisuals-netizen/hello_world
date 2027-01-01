@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb, isDatabaseConfigured } from '@/db';
+import { ensureDatabaseInitialized } from '@/db/init';
 import { attachVisitorCookie, getOrCreateVisitorId, getVisitorId } from '@/lib/visitor';
 
 export const dynamic = 'force-dynamic';
@@ -24,6 +25,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    await ensureDatabaseInitialized();
     const sql = getDb();
     const rows = await sql`
       SELECT team_abbr
@@ -76,6 +78,7 @@ export async function POST(request: NextRequest) {
   const { visitorId, isNew } = getOrCreateVisitorId(request);
 
   try {
+    await ensureDatabaseInitialized();
     const sql = getDb();
     const validTeams = await sql`
       SELECT abbr FROM teams WHERE abbr = ANY(${abbrs}::text[])
