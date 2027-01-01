@@ -7,7 +7,19 @@ export default function HomePage() {
   return (
     <main id="main">
       <section className="hero">
-        <div className="hero-background" />
+        <video
+          className="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/hero.webp"
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="/videos/hero-intro.mp4" type="video/mp4" />
+        </video>
+        <div className="hero-background hero-video-overlay" />
         <div className="container hero-content">
           <div className="hero-copy">
             <p className="eyebrow hero-in">
