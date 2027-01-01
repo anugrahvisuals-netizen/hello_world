@@ -100,7 +100,9 @@ export const FEATURED_TEAM_TILES = [
   { abbr: 'BAL', className: 'color-bal' },
 ] as const;
 
-export const NFL_LOGO_URL = 'https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png';
+export const NFL_LOGO_URL = `/api/image?url=${encodeURIComponent(
+  'https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png'
+)}`;
 
 const ESPN_ABBR_MAP: Record<string, string> = {
   WAS: 'wsh',
@@ -109,5 +111,6 @@ const ESPN_ABBR_MAP: Record<string, string> = {
 export function getTeamLogoUrl(abbr: string): string {
   const upper = abbr.trim().toUpperCase();
   const espnAbbr = ESPN_ABBR_MAP[upper] ?? upper.toLowerCase();
-  return `https://a.espncdn.com/i/teamlogos/nfl/500/${espnAbbr}.png`;
+  const raw = `https://a.espncdn.com/i/teamlogos/nfl/500/${espnAbbr}.png`;
+  return `/api/image?url=${encodeURIComponent(raw)}`;
 }

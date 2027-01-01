@@ -39,7 +39,8 @@ function normalizeArticles(raw: EspnArticle[]): NewsArticle[] {
     .filter((item) => Boolean(item.headline))
     .map((item, index) => {
       const id = String(item.id ?? item.dataSourceIdentifier ?? `news-${index}`);
-      const image = item.images?.[0]?.url ?? null;
+      const rawImage = item.images?.[0]?.url ?? null;
+      const image = rawImage ? `/api/image?url=${encodeURIComponent(rawImage)}` : null;
       const categories = (item.categories ?? [])
         .map((c) => c.description)
         .filter((d): d is string => Boolean(d))
