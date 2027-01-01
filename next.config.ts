@@ -1,11 +1,24 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  output: 'export',
-  basePath: '/hello_world',
-  trailingSlash: true,
-  images: {
-    unoptimized: true,
+  async redirects() {
+    return [
+      {
+        source: '/index.html',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/teams.html',
+        destination: '/teams',
+        permanent: true,
+      },
+      {
+        source: '/game-day.html',
+        destination: '/game-day',
+        permanent: true,
+      },
+    ];
   },
 };
 
